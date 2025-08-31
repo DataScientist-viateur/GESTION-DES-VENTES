@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des Ventes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="{{ url_for('index') }}">Accueil</a>
+        <a href="{{ url_for('liste_medicaments') }}">Médicaments</a>
+        <a href="{{ url_for('logout') }}">Déconnexion</a>
+    </div>
+
+    <h1>📦 Gestion des Ventes</h1>
+
+    <!-- Formulaire pour ajouter une vente -->
+    <h2>Ajouter une Vente</h2>
+    <form method="POST">
+        <label for="medicament_id">Médicament :</label>
+        <select name="medicament_id" required>
+            {% for medicament in medicaments %}
+                <option value="{{ medicament.id }}">
+                    {{ medicament.nom }} (Stock: {{ medicament.quantite }})
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="quantite">Quantité :</label>
+        <input type="number" name="quantite" min="1" required>
+
+        <button type="submit">Ajouter</button>
+    </form>
+
+    <!-- Affichage des ventes -->
+    <h2>Liste des Ventes</h2>
+    {% if ventes %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Vente</th>
+                    <th>Médicament</th>
+                    <th>Quantité</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for vente in ventes %}
+                    <tr>
+                        <td>{{ vente.id }}</td>
+                        <td>{{ vente.medicament.nom }}</td>
+                        <td>{{ vente.quantite }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Aucune vente enregistrée pour l’instant.</p>
+    {% endif %}
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flash-messages">
+          {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+</body>
+</html>

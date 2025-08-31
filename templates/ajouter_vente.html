@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Ajouter une vente</h2>
+<form method="POST">
+    Médicament:
+    <select name="medicament_id">
+        {% for m in medicaments %}
+        <option value="{{ m.id }}">{{ m.nom }} (Stock: {{ m.quantite }})</option>
+        {% endfor %}
+    </select><br>
+    Quantité vendue: <input type="number" name="quantite_vendue" required><br>
+    <input type="submit" value="Ajouter">
+</form>
+{% endblock %}

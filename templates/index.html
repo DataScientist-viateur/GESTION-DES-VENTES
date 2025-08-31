@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil - Pharmacie</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="{{ url_for('liste_medicaments') }}">Médicaments</a>
+        <a href="{{ url_for('liste_ventes') }}">Ventes</a>
+        <a href="{{ url_for('logout') }}">Déconnexion</a>
+    </div>
+
+    <h1>Bienvenue à la gestion de la pharmacie</h1>
+    <p>Connecté en tant que : {{ current_user.email }}</p>
+</body>
+</html>
